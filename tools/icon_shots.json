@@ -1,0 +1,4 @@
+[
+	{"name": "cronk", "clip": "Desk_Peer", "time": 0.85, "camera": {"projection": "orthogonal", "size": 0.87, "position": [-2.3848, 1.365, 2.813], "look_at": [0.0152, 0.635, 0.013]}},
+	{"name": "silhouette", "clip": "Desk_Peer", "time": 0.85, "camera": {"projection": "orthogonal", "size": 1.1, "position": [-3.6, 0.9, 0], "look_at": [0, 0.6, 0]}}
+]

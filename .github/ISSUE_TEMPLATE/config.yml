@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Share a mod (#CronkMods)
+    url: https://github.com/waltwildwest/cronk/discussions/categories/show-and-tell
+    about: Built something with Cronk? Show it off here.
+  - name: Ideas and questions
+    url: https://github.com/waltwildwest/cronk/discussions
+    about: Ideas for him, questions, help with your setup.

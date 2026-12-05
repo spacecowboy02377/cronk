@@ -1,0 +1,15 @@
+<?xml version="1.0" standalone="no"?>
+<!-- Croco's own single-line glyphs for the sign, drawn to sit beside Relief SingleLine.
+     Units per em 1000, baseline 0, y up. Licensed CC BY-NC-SA 4.0 with the rest of Croco's art. -->
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+<defs>
+<font id="CrocoSignExtras" horiz-adv-x="620">
+  <font-face font-family="Croco Sign Extras" units-per-em="1000" ascent="800" descent="-200"
+    x-height="545" cap-height="680" />
+  <glyph glyph-name="heart" unicode="&#x2665;" horiz-adv-x="640"
+    d="M320 20C200 130 70 245 70 395C70 515 150 590 240 590C290 590 320 555 320 510C320 555 350 590 400 590C490 590 570 515 570 395C570 245 440 130 320 20" />
+  <glyph glyph-name="berry" unicode="&#xE000;" horiz-adv-x="640"
+    d="M320 30C190 115 125 255 135 375C145 465 215 515 320 515C425 515 495 465 505 375C515 255 450 115 320 30M240 515L320 590L400 515M320 590V660M250 300l10 10M385 285l10 10M318 190l10 10M300 400l10 10" />
+</font>
+</defs>
+</svg>

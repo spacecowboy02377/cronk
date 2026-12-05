@@ -1,0 +1,23 @@
+name: Port proposal
+description: Bring Cronk to a new platform, or teach him another coding agent.
+labels: [port]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: The platform or coding agent
+      placeholder: Linux (Wayland), another agent CLI…
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: How you'd build it
+      description: The shell or transcript format, what carries over from AGENTS.md's porting notes, what's new.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: How it will be checked
+      description: The tests you'll add or port, and how you'll compare it with the Mac app.

@@ -1,0 +1,8 @@
+config_version=5
+[application]
+config/name="Croco sprite camera"
+[display]
+window/size/viewport_width=32
+window/size/viewport_height=32
+[rendering]
+renderer/rendering_method="gl_compatibility"

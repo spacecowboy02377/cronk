@@ -1,0 +1,41 @@
+name: Bug report
+description: Cronk does something he shouldn't (or doesn't do what he should).
+labels: [bug]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Your computer
+      options: [Mac, Windows]
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS version
+      placeholder: macOS 15.2, Windows 11 24H2…
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Cronk version
+      placeholder: "1.0.0"
+  - type: input
+    id: agent
+    attributes:
+      label: Your coding agent, if it's about your sessions
+      placeholder: Claude Code (terminal), Claude desktop app, Codex…
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what Cronk did. A screen recording helps a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true

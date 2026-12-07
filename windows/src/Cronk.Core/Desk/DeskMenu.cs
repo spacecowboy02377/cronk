@@ -16,6 +16,7 @@ public enum DeskCommand
     PreviewReading,
     Size,
     Connect,
+    ConnectHermes,
     Workshop,
     Quit,
 }
@@ -114,6 +115,7 @@ public static class DeskMenu
             .Select(s => new MenuLine(s.Label, DeskCommand.Size, Checked: s.Percent == state.Percent, Percent: s.Percent))
             .ToList()));
         lines.Add(new MenuLine("Connect project approval alerts…", DeskCommand.Connect));
+        lines.Add(new MenuLine("Connect Hermes alerts…", DeskCommand.ConnectHermes));
         lines.Add(new MenuLine("Learn to animate any creature", DeskCommand.Workshop));
         return lines;
     }

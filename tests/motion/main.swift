@@ -864,7 +864,7 @@ func quietChrome() {
     // One way away, "Let Cronk go home", and no Quit: that lives in the menu bar icon's menu. With
     // ⌥ Option held, "Quit Cronk" sits under it too, a way out if macOS hides his menu bar icon.
     check(desk.contextMenu(previews:false).items.map(\.title)==["Give Cronk a berry","Quiet for an hour","",
-          "Size","Connect project approval alerts…","Learn to animate any creature","","Let Cronk go home"])
+          "Size","Connect project approval alerts…","Connect Hermes alerts…","Learn to animate any creature","","Let Cronk go home"])
     check(desk.contextMenu(previews:false).items.last?.action==#selector(Desk.goHome))
     let option=desk.contextMenu(previews:true).items
     check(option.suffix(2).map(\.title)==["Let Cronk go home","Quit Cronk"] && option.last?.action==#selector(Desk.quitApp))
@@ -956,7 +956,7 @@ func menuBarChecks() {
     check(art.menuBarIcon != nil && image?.isTemplate==true && image?.size==NSSize(width:18,height:18))
     check(desk.statusItem !== first && first.button?.window?.isVisible != true)   // placed again, the old icon is gone
     check(desk.statusMenu(previews:false).items.map(\.title)==["Let Cronk go home","","Give Cronk a berry","Quiet for an hour","",
-          "Size","Connect project approval alerts…","Learn to animate any creature","","Quit Cronk"])
+          "Size","Connect project approval alerts…","Connect Hermes alerts…","Learn to animate any creature","","Quit Cronk"])
     check(desk.statusMenu(previews:false).items.last?.action==#selector(Desk.quitApp))
     let held=desk.statusMenu(previews:true).items.map(\.title)
     check(["Preview the alert comeback","Preview the sign","Preview calm life","Preview reading"].allSatisfy(held.contains))

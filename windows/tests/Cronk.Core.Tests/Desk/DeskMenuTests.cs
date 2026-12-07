@@ -18,7 +18,7 @@ public class DeskMenuTests
     public void HisMenuHoldsOnlyTheEssentialsThenGoingHome()
     {
         Assert.Equal(
-            ["Give Cronk a berry", "Quiet for an hour", "-", "Size", "Connect project approval alerts…",
+            ["Give Cronk a berry", "Quiet for an hour", "-", "Size", "Connect project approval alerts…", "Connect Hermes alerts…",
              "Learn to animate any creature", "-", "Let Cronk go home"],
             Titles(DeskMenu.Context(Plain)));
         Assert.Equal(DeskCommand.GoHome, DeskMenu.Context(Plain)[^1].Command);
@@ -41,7 +41,7 @@ public class DeskMenuTests
     {
         Assert.Equal(
             ["Let Cronk go home", "-", "Give Cronk a berry", "Quiet for an hour", "-", "Size",
-             "Connect project approval alerts…", "Learn to animate any creature", "-", "Quit Cronk"],
+             "Connect project approval alerts…", "Connect Hermes alerts…", "Learn to animate any creature", "-", "Quit Cronk"],
             Titles(DeskMenu.Tray(Plain)));
         Assert.Equal(DeskCommand.Quit, DeskMenu.Tray(Plain)[^1].Command);
         var held = Titles(DeskMenu.Tray(Plain with { Previews = true }));
@@ -107,7 +107,7 @@ public class DeskMenuTests
         var commands = DeskMenu.Tray(Plain with { Previews = true }).Where(l => !l.IsSeparator).Select(l => l.Command);
         Assert.Equal(
             [DeskCommand.GoHome, DeskCommand.Feed, DeskCommand.ToggleQuiet, DeskCommand.Rehearse, DeskCommand.PreviewSign,
-             DeskCommand.PreviewCalm, DeskCommand.PreviewReading, DeskCommand.None, DeskCommand.Connect, DeskCommand.Workshop,
+             DeskCommand.PreviewCalm, DeskCommand.PreviewReading, DeskCommand.None, DeskCommand.Connect, DeskCommand.ConnectHermes, DeskCommand.Workshop,
              DeskCommand.Quit],
             commands);
     }

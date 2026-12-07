@@ -52,9 +52,11 @@ Built something cool? Keep it in your fork and show it off with **#CronkMods** i
 
 ## What he hears, and what stays on your computer
 
-Cronk follows your Claude Code and Codex sessions on this computer, including Claude Code sessions in the Claude desktop app. A question from an agent brings out his sign, a finished turn gets a "done!" and a new chat gets a little hop. When two projects are waiting he cycles through them, and he puts the sign away once you've answered.
+Cronk follows your Claude Code, Codex and Hermes Agent sessions on this computer, including Claude Code sessions in the Claude desktop app. A question from an agent brings out his sign, a finished turn gets a "done!" and a new chat gets a little hop. When two projects are waiting he cycles through them, and he puts the sign away once you've answered.
 
 For approval prompts, right-click him → **Connect project approval alerts…** and pick the project. That adds a small hook to the project's Claude Code and Codex settings, which tells Cronk through a local socket when a session is waiting for your OK. It stays silent when Cronk isn't running, so it never gets in your agent's way. Codex asks you to review new hooks in `/hooks`. If you move the app, connect each project again from where it is now: the new hooks replace the old ones. To remove a project's hooks, run `/usr/bin/python3 Cronk.app/Contents/Resources/tools/connect.py --remove "/path/to/project"` on the Mac, or `Cronk.exe --disconnect "C:\path\to\project"` on Windows.
+
+**Hermes Agent** works the same way, through its shell hooks: right-click him → **Connect Hermes alerts…**. That adds Cronk's hook to every Hermes profile's `config.yaml` and approves it in the profile's `shell-hooks-allowlist.json` (Hermes's desktop app never asks about hooks, so an unapproved one would be skipped). His sign shows the profile's name, and subagents and kanban workers don't move him. To remove the hooks, run `/usr/bin/python3 Cronk.app/Contents/Resources/tools/connect.py --hermes --remove` on the Mac, or `Cronk.exe --disconnect-hermes` on Windows. On Windows, start Cronk normally, not with "Run as administrator": Windows doesn't let ordinary programs, hooks included, talk to an app running as administrator.
 
 Everything happens locally. He reads the transcripts on your machine and never sends your prompts, your code or your usage anywhere.
 

@@ -126,6 +126,7 @@ internal sealed partial class PetWindow
             case DeskCommand.PreviewReading: _pet.PreviewActivity("Read"); break;
             case DeskCommand.Size: ApplySize(percent); break;
             case DeskCommand.Connect: Connect(); break;
+            case DeskCommand.ConnectHermes: ConnectHermes(); break;
             case DeskCommand.Workshop: Open(DeskMenu.WorkshopUrl); break;
             case DeskCommand.Quit: Quit(); break;
         }
@@ -161,6 +162,31 @@ internal sealed partial class PetWindow
             or System.Text.Json.JsonException)
         {
             Problem("Couldn’t update the hooks", $"The connector couldn’t change this project’s hook files.\n\n{e.Message}");
+        }
+    }
+
+    /// <summary>"Connect Hermes alerts…": Cronk's relay as a shell hook in every Hermes Agent profile (tools/connect.py --hermes).</summary>
+    private static void ConnectHermes()
+    {
+        try
+        {
+            var outcome = new HermesConnector(Environment.ProcessPath ?? Application.ExecutablePath).Connect();
+            if (outcome.Profiles.Count == 0)
+            {
+                Problem("Hermes isn’t set up here", $"Cronk couldn’t find Hermes Agent’s settings (config.yaml) in {HermesConnector.DefaultHome}.");
+                return;
+            }
+            var skipped = outcome.Skipped.Count == 0 ? ""
+                : "\n\nLeft as they are, because Cronk couldn’t read their hooks safely:\n" + string.Join("\n", outcome.Skipped);
+            var connected = outcome.Profiles.Count - outcome.Skipped.Count;
+            MessageBox.Show(
+                $"Cronk now follows Hermes sessions in {connected} profile{(connected == 1 ? "" : "s")}. Hermes picks the hooks up within about 30 seconds; "
+                + "check with: hermes hooks list. To take them out again, run Cronk.exe --disconnect-hermes." + skipped,
+                "Hermes alerts connected", MessageBoxButtons.OK, outcome.Skipped.Count == 0 ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException)
+        {
+            Problem("Couldn’t update Hermes", $"The connector couldn’t change Hermes’s settings.\n\n{e.Message}");
         }
     }
 

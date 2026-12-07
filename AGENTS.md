@@ -48,6 +48,7 @@ Keep every check green. Write the failing check first, watch it fail, then make 
 | Loading sheets and props, drawing him with props | `Sources/Art.swift`, `PropArt.swift`, `IdleStage.swift`, `IdleHandProps.swift` |
 | Which sessions he hears, a new agent tool | `bridge/companion.py` (`candidates`, `Watcher`, `Companion`) and `bridge/relay.py` for hook events |
 | Project approval hooks | `tools/connect.py` |
+| Hermes Agent: its hooks as Claude's, connecting its profiles | `hermes()` in `bridge/relay.py`; `tools/hermes_hooks.py` (`connect.py --hermes`); on Windows `HermesHook.cs`, `HermesConnector.cs` |
 
 `art/clips.json` lists every clip: frames, fps, and for routines their family, whether he is seated, and their beat timing. 79 clips ship today.
 
@@ -80,7 +81,7 @@ dotnet test windows/Cronk.sln                                          # the por
 powershell -ExecutionPolicy Bypass -File windows/publish.ps1 [-Zip]   # windows/artifacts/Cronk: Cronk.exe with art/ and fonts/ beside it, and Cronk-Windows.zip
 ```
 
-On Windows, project approval hooks run `Cronk.exe --relay` (a local named pipe instead of the Mac's Unix socket) and `Cronk.exe --disconnect "<project>"` removes them. `windows/SYNCED` records the Mac commit the Windows app last caught up with.
+On Windows, project approval hooks run `Cronk.exe --relay` (a local named pipe instead of the Mac's Unix socket) and `Cronk.exe --disconnect "<project>"` removes them. Hermes Agent's hooks run `Cronk.exe --relay Hermes`, and `Cronk.exe --disconnect-hermes` removes them from every profile. `windows/SYNCED` records the Mac commit the Windows app last caught up with.
 
 ## Porting to Linux (or another shell)
 

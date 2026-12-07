@@ -14,6 +14,7 @@ import json
 import os
 from pathlib import Path
 import shlex
+import sys
 import tempfile
 
 
@@ -94,11 +95,35 @@ def configure(path, source, remove):
     print(path)
 
 
+def configure_hermes(remove, home=None):
+    """Connects (or disconnects) every Hermes Agent profile: see hermes_hooks.py. Returns the
+    profiles it found; a profile whose config Cronk can't edit safely is reported and skipped."""
+    import hermes_hooks
+    home = home or hermes_hooks.hermes_home()
+    found = hermes_hooks.profiles(home)
+    relay = Path(__file__).resolve().parents[1] / "bridge/relay.py"
+    command = relay_command(relay, "Hermes")
+    for profile in found:
+        try:
+            for path in hermes_hooks.configure(profile, command, remove):
+                print(path)
+        except (hermes_hooks.Unreadable, ValueError) as error:
+            print(f"{profile / 'config.yaml'}: left as it is, {error}", file=sys.stderr)
+    return found
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("project", type=Path)
+    p.add_argument("project", type=Path, nargs="?")
     p.add_argument("--remove", action="store_true")
+    p.add_argument("--hermes", action="store_true", help="connect Hermes Agent (every profile) instead of a project")
     args = p.parse_args()
+    if args.hermes:
+        if not configure_hermes(args.remove):
+            sys.exit("Hermes Agent isn't set up on this computer (no config.yaml in ~/.hermes).")
+        sys.exit(0)
+    if args.project is None:
+        p.error("Choose a project directory, or --hermes")
     target = args.project.resolve(strict=True)
     if not target.is_dir():
         p.error("Choose a project directory")

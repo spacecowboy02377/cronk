@@ -241,6 +241,7 @@ final class Desk: NSObject, NSApplicationDelegate, NSMenuItemValidation, NSMenuD
         let size = NSMenuItem(title: "Size", action: nil, keyEquivalent: "")
         size.submenu = sizeMenu
         items += [size, item("Connect project approval alerts…", #selector(connect)),
+                  item("Connect Hermes alerts…", #selector(connectHermes)),
                   item("Learn to animate any creature", #selector(workshop))]
         return items
     }
@@ -328,6 +329,28 @@ final class Desk: NSObject, NSApplicationDelegate, NSMenuItemValidation, NSMenuD
                 info.informativeText = "Open this project in Codex and review Cronk’s command in /hooks. Start a fresh Claude Code session in the project to load its hooks."
                 info.runModal()
             } else { problem("Couldn’t update the hooks", "The connector couldn’t change this project’s hook files.") }
+        } catch { problem("Couldn’t open the connector", "macOS couldn’t start /usr/bin/python3.") }
+    }
+    /// "Connect Hermes alerts…": Cronk's relay as a shell hook in every Hermes Agent profile
+    /// (tools/connect.py --hermes), approved in each profile's allowlist since Hermes never asks.
+    @objc func connectHermes() {
+        let proc = Process()
+        proc.executableURL = URL(fileURLWithPath: "/usr/bin/python3")
+        proc.arguments = ["-B", resources.appendingPathComponent("tools/connect.py").path, "--hermes"]
+        let errors = Pipe()
+        proc.standardError = errors
+        do {
+            try proc.run(); proc.waitUntilExit()
+            let skipped = String(decoding: errors.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            if proc.terminationStatus == 0 {
+                let info = NSAlert()
+                info.messageText = "Hermes alerts connected"
+                info.informativeText = "Cronk now follows your Hermes sessions. Hermes picks the hooks up within about 30 seconds; check with: hermes hooks list."
+                    + (skipped.isEmpty ? "" : "\n\nLeft as they are, because Cronk couldn’t read their hooks safely:\n" + skipped)
+                if !skipped.isEmpty { info.alertStyle = .warning }
+                info.runModal()
+            } else { problem("Hermes isn’t set up here", "Cronk couldn’t find Hermes Agent’s settings (config.yaml) in ~/.hermes.") }
         } catch { problem("Couldn’t open the connector", "macOS couldn’t start /usr/bin/python3.") }
     }
     func problem(_ title: String, _ detail: String) {

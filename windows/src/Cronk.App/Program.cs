@@ -15,6 +15,7 @@ internal static class Program
         if (args is ["--relay", var source, ..])
             return RelayClient.Run(source, new StreamReader(Console.OpenStandardInput(), new UTF8Encoding(false)));
         if (args is ["--disconnect", var folder, ..]) return Disconnect(folder);
+        if (args is ["--disconnect-hermes", ..]) return DisconnectHermes();
 
         using var reopen = new EventWaitHandle(false, EventResetMode.AutoReset, ReopenEvent);
         using var single = new Mutex(initiallyOwned: true, @"Local\Cronk", out var first);
@@ -66,6 +67,20 @@ internal static class Program
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException)
         {
             MessageBox.Show(e.Message, "Cronk couldn’t disconnect the project", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return 1;
+        }
+    }
+
+    /// <summary><c>Cronk.exe --disconnect-hermes</c>: takes Cronk's hooks and approvals out of every Hermes Agent profile.</summary>
+    private static int DisconnectHermes()
+    {
+        try
+        {
+            return new HermesConnector(Environment.ProcessPath ?? "Cronk.exe").Disconnect().Skipped.Count == 0 ? 0 : 1;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException)
+        {
+            MessageBox.Show(e.Message, "Cronk couldn’t disconnect Hermes", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return 1;
         }
     }

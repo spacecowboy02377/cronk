@@ -22,12 +22,18 @@ public static class RelayMessage
 
     /// <summary>
     /// The message for <paramref name="hookJson"/> from <paramref name="source"/>, or null where relay.py sends nothing.
-    /// Only <c>Claude</c> and <c>Codex</c> are relayed: the reader ignores any other source.
+    /// Only <c>Claude</c>, <c>Codex</c> and <c>Hermes</c> are relayed: the reader ignores any other source. A Hermes
+    /// hook is first put in the shape of the Claude hook it stands for (<see cref="HermesHook"/>).
     /// </summary>
     public static byte[]? Build(string source, string hookJson, double now)
     {
-        if (source is not ("Claude" or "Codex")) return null;
+        if (source is not ("Claude" or "Codex" or "Hermes")) return null;
         if (Py.Parse(System.Text.Encoding.UTF8.GetBytes(hookJson)) is not { ValueKind: JsonValueKind.Object } data) return null;
+        if (source == "Hermes")
+        {
+            if (HermesHook.Translate(data) is not { } hook) return null;
+            data = hook;
+        }
         var cwd = Py.Get(data, "cwd");
         if (Py.Truthy(cwd) && Py.AsString(cwd) is null) return null;   // Path(5) raises in relay.py
 
@@ -40,7 +46,7 @@ public static class RelayMessage
             json.WriteString("source", source);
             json.WriteNumber("ts", now);
             json.WriteString("cwd", SessionText.Name(Py.AsString(cwd) ?? ""));
-            if (Py.AsString(Py.Get(data, "hook_event_name")) == "SessionStart" && source == "Claude")
+            if (Py.AsString(Py.Get(data, "hook_event_name")) == "SessionStart" && source is "Claude" or "Hermes")
             {
                 var start = Py.AsString(Py.Get(data, "source"));
                 json.WriteString("startup", start is not null && Starts.Contains(start) ? start : "");

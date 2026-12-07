@@ -466,7 +466,7 @@ def run(home=None, support=None):
                 break
             except ValueError:
                 continue
-            if isinstance(obj, dict) and obj.get("source") in ("Codex", "Claude") and isinstance(obj.get("session_id"), str):
+            if isinstance(obj, dict) and obj.get("source") in ("Codex", "Claude", "Hermes") and isinstance(obj.get("session_id"), str):
                 signals.append((stamp(obj.get("ts")), obj["source"], obj["session_id"], obj))
         report = watcher.poll(now, signals)
         line = json.dumps(report, separators=(",", ":"))

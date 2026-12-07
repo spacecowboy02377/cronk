@@ -11,7 +11,7 @@ public sealed class SessionLoop
     /// <summary>Relayed messages taken per turn at most.</summary>
     public const int MaxSignals = 128;
 
-    private static readonly string[] Sources = ["Codex", "Claude"];
+    private static readonly string[] Sources = ["Codex", "Claude", "Hermes"];
 
     private readonly Watcher watcher;
     private readonly Ledger ledger;

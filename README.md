@@ -2,6 +2,8 @@
 
 # Cronk
 
+> **This fork adds Hermes Agent support:** Cronk reacts to your [Hermes Agent](https://hermes-agent.nousresearch.com/docs) sessions too (Windows). Setup in [hermes/README.md](hermes/README.md).
+
 **Your vibe coding buddy.** Cronk is a free and open source desktop pet for Mac and Windows, with 79 custom animations. He lives on your desktop while you code with Claude Code or Codex. He doesn't do much, and that's kind of the point: he chills with you, reads his book, falls asleep when you stop for a bit, and warns you when an agentic session needs your input.
 
 **[Download for Mac](../../releases/latest/download/Cronk-Mac.zip)** · **[Download for Windows](../../releases/latest/download/Cronk-Windows.zip)** · [Watch the 36 s film](../../releases/latest)
